@@ -11,6 +11,7 @@ use Github\Api\Organization\OrganizationRoles;
 use Github\Api\Organization\OutsideCollaborators;
 use Github\Api\Organization\SecretScanning;
 use Github\Api\Organization\Teams;
+use Github\Api\Organization\Dependabot;
 
 /**
  * Getting organization information and managing authenticated organization account information.
@@ -180,5 +181,13 @@ class Organization extends AbstractApi
     public function organizationRoles(): OrganizationRoles
     {
         return new OrganizationRoles($this->getClient());
+    }
+
+    /**
+     * @return Dependabot
+     */
+    public function dependabot(): Dependabot
+    {
+        return new Dependabot($this->getClient());
     }
 }
