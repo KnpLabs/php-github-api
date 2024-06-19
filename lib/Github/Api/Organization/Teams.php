@@ -18,12 +18,13 @@ class Teams extends AbstractApi
      * @link https://docs.github.com/rest/teams/teams#list-teams
      *
      * @param string $organization the organization
+     * @param array  $params       the query parameters (e.g. per_page, page)
      *
      * @return array
      */
-    public function all($organization)
+    public function all($organization, array $params = [])
     {
-        return $this->get('/orgs/'.rawurlencode($organization).'/teams');
+        return $this->get('/orgs/'.rawurlencode($organization).'/teams', $params);
     }
 
     /**
