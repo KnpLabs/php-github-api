@@ -16,6 +16,7 @@ use Http\Discovery\Psr17FactoryDiscovery;
 use Psr\Cache\CacheItemPoolInterface;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\UriInterface;
 
 /**
  * Simple yet very cool PHP GitHub client.
@@ -117,6 +118,11 @@ class Client
     private $responseHistory;
 
     /**
+     * @var UriInterface[]
+     */
+    private $authenticatedUrls;
+
+    /**
      * Instantiate a new GitHub client.
      *
      * @param Builder|null $httpClientBuilder
@@ -128,6 +134,10 @@ class Client
         $this->responseHistory = new History();
         $this->httpClientBuilder = $builder = $httpClientBuilder ?? new Builder();
         $this->apiVersion = $apiVersion ?: 'v3';
+        $this->authenticatedUrls = [
+            Psr17FactoryDiscovery::findUriFactory()->createUri('https://api.github.com'),
+            Psr17FactoryDiscovery::findUriFactory()->createUri('https://uploads.github.com'),
+        ];
 
         $builder->addPlugin(new GithubExceptionThrower());
         $builder->addPlugin(new Plugin\HistoryPlugin($this->responseHistory));
@@ -336,7 +346,7 @@ class Client
         }
 
         $this->getHttpClientBuilder()->removePlugin(Authentication::class);
-        $this->getHttpClientBuilder()->addPlugin(new Authentication($tokenOrLogin, $password, $authMethod));
+        $this->getHttpClientBuilder()->addPlugin(new Authentication($tokenOrLogin, $password, $authMethod, $this->authenticatedUrls));
     }
 
     /**
@@ -348,6 +358,8 @@ class Client
      */
     private function setEnterpriseUrl($enterpriseUrl): void
     {
+        $this->authenticatedUrls = [Psr17FactoryDiscovery::findUriFactory()->createUri($enterpriseUrl)];
+
         $builder = $this->getHttpClientBuilder();
         $builder->removePlugin(Plugin\AddHostPlugin::class);
         $builder->removePlugin(PathPrepend::class);

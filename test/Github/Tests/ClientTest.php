@@ -116,6 +116,68 @@ class ClientTest extends \PHPUnit\Framework\TestCase
 
     /**
      * @test
+     */
+    public function shouldNotAuthenticateRedirectsToOtherOrigins()
+    {
+        $mockClient = new \Http\Mock\Client();
+        $mockClient->addResponse(new Response(302, ['Location' => 'https://objects.githubusercontent.com/asset.zip?X-Amz-Signature=abc']));
+        $mockClient->addResponse(new Response(200, [], 'content'));
+
+        $client = Client::createWithHttpClient($mockClient);
+        $client->authenticate('token', AuthMethod::ACCESS_TOKEN);
+
+        $this->assertSame('content', $client->repo()->releases()->assets()->show('KnpLabs', 'php-github-api', 1, true));
+
+        $requests = $mockClient->getRequests();
+
+        $this->assertSame('token token', $requests[0]->getHeaderLine('Authorization'));
+        $this->assertSame('objects.githubusercontent.com', $requests[1]->getUri()->getHost());
+        $this->assertFalse($requests[1]->hasHeader('Authorization'));
+    }
+
+    /**
+     * @test
+     */
+    public function shouldAuthenticateAssetUploads()
+    {
+        if (!defined('OPENSSL_TLSEXT_SERVER_NAME') || !OPENSSL_TLSEXT_SERVER_NAME) {
+            return $this->markTestSkipped(
+                'Asset upload support requires Server Name Indication. This is not supported by your PHP version.'
+            );
+        }
+
+        $mockClient = new \Http\Mock\Client();
+
+        $client = Client::createWithHttpClient($mockClient);
+        $client->authenticate('token', AuthMethod::ACCESS_TOKEN);
+        $client->repo()->releases()->assets()->create('KnpLabs', 'php-github-api', 1, 'asset.zip', 'application/zip', 'content');
+
+        $request = $mockClient->getLastRequest();
+
+        $this->assertSame('uploads.github.com', $request->getUri()->getHost());
+        $this->assertSame('token token', $request->getHeaderLine('Authorization'));
+    }
+
+    /**
+     * @test
+     */
+    public function shouldOnlyAuthenticateRequestsToTheEnterpriseUrl()
+    {
+        $mockClient = new \Http\Mock\Client();
+
+        $client = new Client(new Builder($mockClient), null, 'https://foobar.com');
+        $client->authenticate('token', AuthMethod::ACCESS_TOKEN);
+        $client->enterprise()->stats()->show('all');
+        $client->getHttpClient()->get('https://api.github.com/user');
+
+        $requests = $mockClient->getRequests();
+
+        $this->assertSame('token token', $requests[0]->getHeaderLine('Authorization'));
+        $this->assertFalse($requests[1]->hasHeader('Authorization'));
+    }
+
+    /**
+     * @test
      *
      * @dataProvider getApiClassesProvider
      */
