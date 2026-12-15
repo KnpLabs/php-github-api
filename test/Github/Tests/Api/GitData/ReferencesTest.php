@@ -17,7 +17,7 @@ class ReferencesTest extends TestCase
         $api = $this->getApiMock();
         $api->expects($this->once())
             ->method('get')
-            ->with('/repos/l3l0/l3l0repo/git/refs/master/some%2A%26%40%23branch/dasd1212')
+            ->with('/repos/l3l0/l3l0repo/git/ref/master/some%2A%26%40%23branch/dasd1212')
             ->will($this->returnValue($expectedValue));
 
         $this->assertEquals($expectedValue, $api->show('l3l0', 'l3l0repo', 'master/some*&@#branch/dasd1212'));
@@ -33,7 +33,7 @@ class ReferencesTest extends TestCase
         $api = $this->getApiMock();
         $api->expects($this->once())
             ->method('get')
-            ->with('/repos/l3l0/l3l0repo/git/refs/123456sha')
+            ->with('/repos/l3l0/l3l0repo/git/ref/123456sha')
             ->will($this->returnValue($expectedValue));
 
         $this->assertEquals($expectedValue, $api->show('l3l0', 'l3l0repo', '123456sha'));

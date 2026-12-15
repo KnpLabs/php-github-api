@@ -90,7 +90,7 @@ class References extends AbstractApi
     {
         $reference = $this->encodeReference($reference);
 
-        return $this->get('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/git/refs/'.$reference);
+        return $this->get('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/git/ref/'.$reference);
     }
 
     /**
