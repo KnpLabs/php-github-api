@@ -19,6 +19,8 @@ $references = $client->api('gitData')->references()->matching('KnpLabs', 'php-gi
 $reference = $client->api('gitData')->references()->show('KnpLabs', 'php-github-api', 'heads/featureA');
 ```
 
+The reference must match exactly, otherwise a `Github\Exception\RuntimeException` (404 Not Found) is thrown. Use `matching()` to look up references by prefix.
+
 ### Create a reference
 
 ```php
