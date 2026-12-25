@@ -1,19 +1,42 @@
 parameters:
-    checkMissingIterableValueType: false
-
     level: 6
     paths:
         - lib
 
+    # Most api methods only have phpdoc types, so runtime checks on their arguments are still useful
+    treatPhpDocTypesAsCertain: false
+
     ignoreErrors:
+        # Array value types are not documented
+        -
+            identifier: missingType.iterableValue
+
         # Ignore typehint errors on api classes
         -
-            message: '#Method (.*) with no typehint specified\.#'
+            identifier: missingType.parameter
             path: lib/Github/Api
         -
-            message: '#Method (.*) has no return typehint specified\.#'
+            identifier: missingType.return
             path: lib/Github/Api
 
         -
-            message: '#(extends|Instantiation of|typehint with) deprecated class Github\\Api\\#'
+            message: '#deprecated class Github\\Api\\#'
             path: lib/Github/Api
+
+        # The property is written by the ResultPager through a bound closure
+        -
+            identifiers:
+                - property.onlyRead
+                - property.unusedType
+            message: '#AbstractApi::\$perPage#'
+            path: lib/Github/Api/AbstractApi.php
+
+        # The value of the constant depends on the openssl version
+        -
+            identifier: equal.alwaysFalse
+            path: lib/Github/Api/Repository/Assets.php
+
+        # Internal calls, the deprecation only applies to external callers
+        -
+            message: '#Call to deprecated method postFetch\(\)#'
+            path: lib/Github/ResultPager.php
