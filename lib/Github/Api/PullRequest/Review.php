@@ -16,6 +16,7 @@ use Github\Exception\MissingArgumentException;
  */
 class Review extends AbstractApi
 {
+    // Unused here, kept for child classes that set $acceptHeaderValue. To be removed in 4.0.
     use AcceptHeaderTrait;
 
     /**

@@ -18,6 +18,7 @@ use Github\Api\CurrentUser\Watchers;
  */
 class CurrentUser extends AbstractApi
 {
+    // Unused here, kept for child classes that set $acceptHeaderValue. To be removed in 4.0.
     use AcceptHeaderTrait;
 
     /**
@@ -198,8 +199,6 @@ class CurrentUser extends AbstractApi
      */
     public function installations(array $params = [])
     {
-        $this->acceptHeaderValue = 'application/vnd.github.machine-man-preview+json';
-
         return $this->get('/user/installations', array_merge(['page' => 1], $params));
     }
 
@@ -211,8 +210,6 @@ class CurrentUser extends AbstractApi
      */
     public function repositoriesByInstallation($installationId, array $params = [])
     {
-        $this->acceptHeaderValue = 'application/vnd.github.machine-man-preview+json';
-
         return $this->get('/user/installations/'.rawurlencode($installationId).'/repositories', array_merge(['page' => 1], $params));
     }
 }

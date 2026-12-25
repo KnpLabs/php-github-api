@@ -10,6 +10,7 @@ use Github\Api\AcceptHeaderTrait;
  */
 class ReviewRequest extends AbstractApi
 {
+    // Unused here, kept for child classes that set $acceptHeaderValue. To be removed in 4.0.
     use AcceptHeaderTrait;
 
     /**

@@ -12,6 +12,7 @@ use Github\Api\AcceptHeaderTrait;
  */
 class Pages extends AbstractApi
 {
+    // Unused here, kept for child classes that set $acceptHeaderValue. To be removed in 4.0.
     use AcceptHeaderTrait;
 
     /**
@@ -42,8 +43,6 @@ class Pages extends AbstractApi
      */
     public function enable($username, $repository, array $params = [])
     {
-        $this->acceptHeaderValue = 'application/vnd.github.switcheroo-preview+json';
-
         return $this->post('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/pages', $params);
     }
 
@@ -59,8 +58,6 @@ class Pages extends AbstractApi
      */
     public function disable($username, $repository)
     {
-        $this->acceptHeaderValue = 'application/vnd.github.switcheroo-preview+json';
-
         return $this->delete('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/pages');
     }
 

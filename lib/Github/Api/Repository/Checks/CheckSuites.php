@@ -10,6 +10,7 @@ use Github\Api\AcceptHeaderTrait;
  */
 class CheckSuites extends AbstractApi
 {
+    // Unused here, kept for child classes that set $acceptHeaderValue. To be removed in 4.0.
     use AcceptHeaderTrait;
 
     /**
@@ -19,8 +20,6 @@ class CheckSuites extends AbstractApi
      */
     public function create(string $username, string $repository, array $params = [])
     {
-        $this->acceptHeaderValue = 'application/vnd.github.antiope-preview+json';
-
         return $this->post('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/check-suites', $params);
     }
 
@@ -31,8 +30,6 @@ class CheckSuites extends AbstractApi
      */
     public function updatePreferences(string $username, string $repository, array $params = [])
     {
-        $this->acceptHeaderValue = 'application/vnd.github.antiope-preview+json';
-
         return $this->patch('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/check-suites/preferences', $params);
     }
 
@@ -43,8 +40,6 @@ class CheckSuites extends AbstractApi
      */
     public function getCheckSuite(string $username, string $repository, int $checkSuiteId)
     {
-        $this->acceptHeaderValue = 'application/vnd.github.antiope-preview+json';
-
         return $this->get('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/check-suites/'.$checkSuiteId);
     }
 
@@ -55,8 +50,6 @@ class CheckSuites extends AbstractApi
      */
     public function rerequest(string $username, string $repository, int $checkSuiteId)
     {
-        $this->acceptHeaderValue = 'application/vnd.github.antiope-preview+json';
-
         return $this->post('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/check-suites/'.$checkSuiteId.'/rerequest');
     }
 
@@ -67,8 +60,6 @@ class CheckSuites extends AbstractApi
      */
     public function allForReference(string $username, string $repository, string $ref, array $params = [])
     {
-        $this->acceptHeaderValue = 'application/vnd.github.antiope-preview+json';
-
         return $this->get('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/commits/'.rawurlencode($ref).'/check-suites', $params);
     }
 }
