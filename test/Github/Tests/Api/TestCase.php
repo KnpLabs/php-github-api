@@ -41,9 +41,6 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      */
     protected function getMethod($object, $methodName)
     {
-        $method = new ReflectionMethod($object, $methodName);
-        $method->setAccessible(true);
-
-        return $method;
+        return new ReflectionMethod($object, $methodName);
     }
 }
