@@ -3,6 +3,7 @@
 namespace Github\Api\Project;
 
 use Github\Api\AbstractApi;
+use Github\Api\AcceptHeaderTrait;
 
 /**
  * Base class for the "Projects (classic)" boards API.
@@ -12,6 +13,9 @@ use Github\Api\AbstractApi;
  */
 abstract class AbstractProjectApi extends AbstractApi
 {
+    // Unused here, kept for child classes that set $acceptHeaderValue. To be removed in 4.0.
+    use AcceptHeaderTrait;
+
     /**
      * Configure the accept header for Early Access to the projects (classic) api.
      *

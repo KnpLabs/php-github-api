@@ -13,6 +13,9 @@ use Github\Exception\MissingArgumentException;
  */
 class Deployment extends AbstractApi
 {
+    // Unused here, kept for child classes that set $acceptHeaderValue. To be removed in 4.0.
+    use AcceptHeaderTrait;
+
     /**
      * List deployments for a particular repository.
      *

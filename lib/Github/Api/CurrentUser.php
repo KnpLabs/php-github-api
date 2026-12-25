@@ -18,6 +18,9 @@ use Github\Api\CurrentUser\Watchers;
  */
 class CurrentUser extends AbstractApi
 {
+    // Unused here, kept for child classes that set $acceptHeaderValue. To be removed in 4.0.
+    use AcceptHeaderTrait;
+
     /**
      * Get the authenticated user.
      *

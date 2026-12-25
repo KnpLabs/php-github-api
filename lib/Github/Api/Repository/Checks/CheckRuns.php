@@ -3,12 +3,16 @@
 namespace Github\Api\Repository\Checks;
 
 use Github\Api\AbstractApi;
+use Github\Api\AcceptHeaderTrait;
 
 /**
  * @link https://docs.github.com/rest/checks/runs
  */
 class CheckRuns extends AbstractApi
 {
+    // Unused here, kept for child classes that set $acceptHeaderValue. To be removed in 4.0.
+    use AcceptHeaderTrait;
+
     /**
      * @link https://docs.github.com/rest/checks/runs#create-a-check-run
      *

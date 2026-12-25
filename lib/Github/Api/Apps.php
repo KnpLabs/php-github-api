@@ -11,6 +11,9 @@ use Github\Api\App\Hook;
  */
 class Apps extends AbstractApi
 {
+    // Unused here, kept for child classes that set $acceptHeaderValue. To be removed in 4.0.
+    use AcceptHeaderTrait;
+
     /**
      * Create an access token for an installation.
      *

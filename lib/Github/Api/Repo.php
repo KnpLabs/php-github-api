@@ -40,6 +40,9 @@ use Github\Api\Repository\Traffic;
  */
 class Repo extends AbstractApi
 {
+    // Unused here, kept for child classes that set $acceptHeaderValue. To be removed in 4.0.
+    use AcceptHeaderTrait;
+
     /**
      * List all public repositories.
      *

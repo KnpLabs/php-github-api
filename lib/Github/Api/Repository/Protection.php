@@ -3,6 +3,7 @@
 namespace Github\Api\Repository;
 
 use Github\Api\AbstractApi;
+use Github\Api\AcceptHeaderTrait;
 
 /**
  * @link   https://docs.github.com/rest/branches/branch-protection
@@ -11,6 +12,9 @@ use Github\Api\AbstractApi;
  */
 class Protection extends AbstractApi
 {
+    // Unused here, kept for child classes that set $acceptHeaderValue. To be removed in 4.0.
+    use AcceptHeaderTrait;
+
     /**
      * Retrieves configured protection for the provided branch.
      *

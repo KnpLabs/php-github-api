@@ -3,6 +3,7 @@
 namespace Github\Api\Project;
 
 use Github\Api\AbstractApi;
+use Github\Api\AcceptHeaderTrait;
 use Github\Exception\MissingArgumentException;
 
 /**
@@ -13,6 +14,9 @@ use Github\Exception\MissingArgumentException;
  */
 class Columns extends AbstractApi
 {
+    // Unused here, kept for child classes that set $acceptHeaderValue. To be removed in 4.0.
+    use AcceptHeaderTrait;
+
     /**
      * Configure the accept header for Early Access to the projects (classic) api.
      *
