@@ -19,7 +19,7 @@ class SelfHostedRunners extends AbstractApi
      */
     public function all(string $username, string $repository)
     {
-        return $this->get('/repos/'.rawurlencode($username).'/'.rawurldecode($repository).'/actions/runners');
+        return $this->get('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/actions/runners');
     }
 
     /**
@@ -33,7 +33,7 @@ class SelfHostedRunners extends AbstractApi
      */
     public function show(string $username, string $repository, int $runnerId)
     {
-        return $this->get('/repos/'.rawurlencode($username).'/'.rawurldecode($repository).'/actions/runners/'.$runnerId);
+        return $this->get('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/actions/runners/'.$runnerId);
     }
 
     /**
@@ -47,7 +47,7 @@ class SelfHostedRunners extends AbstractApi
      */
     public function remove(string $username, string $repository, int $runnerId)
     {
-        return $this->delete('/repos/'.rawurldecode($username).'/'.rawurldecode($repository).'/actions/runners/'.$runnerId);
+        return $this->delete('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/actions/runners/'.$runnerId);
     }
 
     /**

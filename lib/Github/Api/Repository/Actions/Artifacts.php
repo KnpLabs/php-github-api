@@ -77,6 +77,6 @@ class Artifacts extends AbstractApi
      */
     public function download(string $username, string $repository, int $artifactId, string $format = 'zip')
     {
-        return $this->get('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/actions/artifacts/'.$artifactId.'/'.$format);
+        return $this->get('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/actions/artifacts/'.$artifactId.'/'.rawurlencode($format));
     }
 }

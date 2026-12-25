@@ -34,7 +34,7 @@ class OutsideCollaborators extends AbstractApi
      */
     public function convert($organization, $username)
     {
-        return $this->put('/orgs/'.rawurlencode($organization).'/outside_collaborators/'.rawurldecode($username));
+        return $this->put('/orgs/'.rawurlencode($organization).'/outside_collaborators/'.rawurlencode($username));
     }
 
     /**
@@ -47,6 +47,6 @@ class OutsideCollaborators extends AbstractApi
      */
     public function remove($organization, $username)
     {
-        return $this->delete('/orgs/'.rawurlencode($organization).'/outside_collaborators/'.rawurldecode($username));
+        return $this->delete('/orgs/'.rawurlencode($organization).'/outside_collaborators/'.rawurlencode($username));
     }
 }

@@ -84,7 +84,7 @@ class Apps extends AbstractApi
     {
         $this->configurePreviewHeader();
 
-        return $this->get('/orgs/'.rawurldecode($org).'/installation');
+        return $this->get('/orgs/'.rawurlencode($org).'/installation');
     }
 
     /**
@@ -101,7 +101,7 @@ class Apps extends AbstractApi
     {
         $this->configurePreviewHeader();
 
-        return $this->get('/repos/'.rawurldecode($owner).'/'.rawurldecode($repo).'/installation');
+        return $this->get('/repos/'.rawurlencode($owner).'/'.rawurlencode($repo).'/installation');
     }
 
     /**
@@ -117,7 +117,7 @@ class Apps extends AbstractApi
     {
         $this->configurePreviewHeader();
 
-        return $this->get('/users/'.rawurldecode($username).'/installation');
+        return $this->get('/users/'.rawurlencode($username).'/installation');
     }
 
     /**
