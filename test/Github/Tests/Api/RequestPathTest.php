@@ -21,6 +21,7 @@ class RequestPathTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider provideNameArguments
      */
     public function shouldEncodeNamesInPath(callable $call, string $expectedPath)
@@ -77,6 +78,7 @@ class RequestPathTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider provideDotSegments
      */
     public function shouldRejectDotSegments(callable $call)
@@ -115,6 +117,7 @@ class RequestPathTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider provideNamesWithDots
      */
     public function shouldAllowDotsInsideNames(string $name)
