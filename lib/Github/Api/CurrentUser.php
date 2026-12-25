@@ -213,6 +213,6 @@ class CurrentUser extends AbstractApi
     {
         $this->acceptHeaderValue = 'application/vnd.github.machine-man-preview+json';
 
-        return $this->get(sprintf('/user/installations/%s/repositories', $installationId), array_merge(['page' => 1], $params));
+        return $this->get('/user/installations/'.rawurlencode($installationId).'/repositories', array_merge(['page' => 1], $params));
     }
 }

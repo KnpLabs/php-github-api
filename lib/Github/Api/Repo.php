@@ -132,7 +132,7 @@ class Repo extends AbstractApi
      */
     public function org($organization, array $params = [])
     {
-        return $this->get('/orgs/'.$organization.'/repos', array_merge(['start_page' => 1], $params));
+        return $this->get('/orgs/'.rawurlencode($organization).'/repos', array_merge(['start_page' => 1], $params));
     }
 
     /**
@@ -201,7 +201,7 @@ class Repo extends AbstractApi
         $hasProjects = true,
         $visibility = null
     ) {
-        $path = null !== $organization ? '/orgs/'.$organization.'/repos' : '/user/repos';
+        $path = null !== $organization ? '/orgs/'.rawurlencode($organization).'/repos' : '/user/repos';
 
         $parameters = [
             'name' => $name,
@@ -692,7 +692,7 @@ class Repo extends AbstractApi
      */
     public function milestones($username, $repository, array $parameters = [])
     {
-        return $this->get('/repos/'.rawurldecode($username).'/'.rawurldecode($repository).'/milestones', $parameters);
+        return $this->get('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/milestones', $parameters);
     }
 
     /**
@@ -772,7 +772,7 @@ class Repo extends AbstractApi
      */
     public function events($username, $repository, $page = 1)
     {
-        return $this->get('/repos/'.rawurldecode($username).'/'.rawurldecode($repository).'/events', ['page' => $page]);
+        return $this->get('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/events', ['page' => $page]);
     }
 
     /**
@@ -790,7 +790,7 @@ class Repo extends AbstractApi
         //This api is in preview mode, so set the correct accept-header
         $this->acceptHeaderValue = 'application/vnd.github.black-panther-preview+json';
 
-        return $this->get('/repos/'.rawurldecode($username).'/'.rawurldecode($repository).'/community/profile');
+        return $this->get('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/community/profile');
     }
 
     /**
@@ -808,7 +808,7 @@ class Repo extends AbstractApi
         //This api is in preview mode, so set the correct accept-header
         $this->acceptHeaderValue = 'application/vnd.github.scarlet-witch-preview+json';
 
-        return $this->get('/repos/'.rawurldecode($username).'/'.rawurldecode($repository).'/community/code_of_conduct');
+        return $this->get('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/community/code_of_conduct');
     }
 
     /**
@@ -826,7 +826,7 @@ class Repo extends AbstractApi
         //This api is in preview mode, so set the correct accept-header
         $this->acceptHeaderValue = 'application/vnd.github.mercy-preview+json';
 
-        return $this->get('/repos/'.rawurldecode($username).'/'.rawurldecode($repository).'/topics');
+        return $this->get('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/topics');
     }
 
     /**
@@ -845,7 +845,7 @@ class Repo extends AbstractApi
         //This api is in preview mode, so set the correct accept-header
         $this->acceptHeaderValue = 'application/vnd.github.mercy-preview+json';
 
-        return $this->put('/repos/'.rawurldecode($username).'/'.rawurldecode($repository).'/topics', ['names' => $topics]);
+        return $this->put('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/topics', ['names' => $topics]);
     }
 
     /**
@@ -862,7 +862,7 @@ class Repo extends AbstractApi
      */
     public function transfer($username, $repository, $newOwner, $teamId = [])
     {
-        return $this->post('/repos/'.rawurldecode($username).'/'.rawurldecode($repository).'/transfer', ['new_owner' => $newOwner, 'team_id' => $teamId]);
+        return $this->post('/repos/'.rawurlencode($username).'/'.rawurlencode($repository).'/transfer', ['new_owner' => $newOwner, 'team_id' => $teamId]);
     }
 
     /**
@@ -877,7 +877,7 @@ class Repo extends AbstractApi
         //This api is in preview mode, so set the correct accept-header
         $this->acceptHeaderValue = 'application/vnd.github.baptiste-preview+json';
 
-        return $this->post('/repos/'.rawurldecode($templateOwner).'/'.rawurldecode($templateRepo).'/generate', $parameters);
+        return $this->post('/repos/'.rawurlencode($templateOwner).'/'.rawurlencode($templateRepo).'/generate', $parameters);
     }
 
     /**

@@ -3,6 +3,7 @@
 namespace Github\Api;
 
 use Github\Client;
+use Github\Exception\InvalidArgumentException;
 use Github\HttpClient\Message\ResponseMediator;
 use Psr\Http\Message\ResponseInterface;
 
@@ -77,6 +78,8 @@ abstract class AbstractApi
      */
     protected function get(string $path, array $parameters = [], array $requestHeaders = [])
     {
+        $this->assertNoDotSegments($path);
+
         if (null !== $this->perPage && !isset($parameters['per_page'])) {
             $parameters['per_page'] = $this->perPage;
         }
@@ -105,6 +108,8 @@ abstract class AbstractApi
      */
     protected function head(string $path, array $parameters = [], array $requestHeaders = []): ResponseInterface
     {
+        $this->assertNoDotSegments($path);
+
         if (array_key_exists('ref', $parameters) && null === $parameters['ref']) {
             unset($parameters['ref']);
         }
@@ -141,6 +146,8 @@ abstract class AbstractApi
      */
     protected function postRaw(string $path, $body, array $requestHeaders = [])
     {
+        $this->assertNoDotSegments($path);
+
         $response = $this->client->getHttpClient()->post(
             $path,
             $requestHeaders,
@@ -161,6 +168,8 @@ abstract class AbstractApi
      */
     protected function patch(string $path, array $parameters = [], array $requestHeaders = [])
     {
+        $this->assertNoDotSegments($path);
+
         $response = $this->client->getHttpClient()->patch(
             $path,
             $requestHeaders,
@@ -181,6 +190,8 @@ abstract class AbstractApi
      */
     protected function put(string $path, array $parameters = [], array $requestHeaders = [])
     {
+        $this->assertNoDotSegments($path);
+
         $response = $this->client->getHttpClient()->put(
             $path,
             $requestHeaders,
@@ -201,6 +212,8 @@ abstract class AbstractApi
      */
     protected function delete(string $path, array $parameters = [], array $requestHeaders = [])
     {
+        $this->assertNoDotSegments($path);
+
         $response = $this->client->getHttpClient()->delete(
             $path,
             $requestHeaders,
@@ -220,5 +233,26 @@ abstract class AbstractApi
     protected function createJsonBody(array $parameters): ?string
     {
         return (count($parameters) === 0) ? null : json_encode($parameters, empty($parameters) ? JSON_FORCE_OBJECT : 0);
+    }
+
+    /**
+     * HTTP clients and servers may resolve "." and ".." path segments, which would send the request to another endpoint
+     * than the intended one. rawurlencode() leaves dots as they are, so encoding the arguments does not prevent this.
+     *
+     * @param string $path Request path.
+     *
+     * @throws InvalidArgumentException
+     *
+     * @return void
+     */
+    private function assertNoDotSegments(string $path): void
+    {
+        $path = substr($path, 0, strcspn($path, '?#'));
+
+        foreach (explode('/', $path) as $segment) {
+            if (in_array(rawurldecode($segment), ['.', '..'], true)) {
+                throw new InvalidArgumentException(sprintf('The request path "%s" must not contain "." or ".." segments.', $path));
+            }
+        }
     }
 }

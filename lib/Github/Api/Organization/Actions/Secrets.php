@@ -113,7 +113,7 @@ class Secrets extends AbstractApi
      */
     public function addSecret(string $organization, string $repositoryId, string $secretName)
     {
-        return $this->put('/orgs/'.rawurlencode($organization).'/actions/secrets/'.rawurlencode($secretName).'/repositories/'.$repositoryId);
+        return $this->put('/orgs/'.rawurlencode($organization).'/actions/secrets/'.rawurlencode($secretName).'/repositories/'.rawurlencode($repositoryId));
     }
 
     /**
@@ -127,7 +127,7 @@ class Secrets extends AbstractApi
      */
     public function removeSecret(string $organization, string $repositoryId, string $secretName)
     {
-        return $this->delete('/orgs/'.rawurlencode($organization).'/actions/secrets/'.rawurlencode($secretName).'/repositories/'.$repositoryId);
+        return $this->delete('/orgs/'.rawurlencode($organization).'/actions/secrets/'.rawurlencode($secretName).'/repositories/'.rawurlencode($repositoryId));
     }
 
     /**
