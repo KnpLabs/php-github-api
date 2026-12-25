@@ -6,7 +6,7 @@ For extended info see the [GitHub documentation](https://docs.github.com/en/rest
 ### List custom properties for a repository
 
 ```php
-$properties = $client->api('repo')->properties()->all('twbs', 'bootstrap');
+$properties = $client->api('repo')->customProperties()->all('twbs', 'bootstrap');
 ```
 
 ### Get a custom property for a repository
