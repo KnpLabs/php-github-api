@@ -20,9 +20,10 @@ $property = $client->api('repo')->properties()->show('twbs', 'bootstrap', $prope
 
 ```php
 $parameters = [
-    'property_name' => 'foo',
-    'value' => 'bar'
-]
+    'properties' => [
+        ['property_name' => 'foo', 'value' => 'bar'],
+    ],
+];
 
-$property = $client->api('repo')->properties()->update('twbs', 'bootstrap', $params);
+$client->api('repo')->customProperties()->update('twbs', 'bootstrap', $parameters);
 ```
