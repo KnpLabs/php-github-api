@@ -30,6 +30,10 @@ The `Github\AuthMethod::JWT` authentication method sends the specified JSON Web 
 After executing the `$client->authenticate($usernameOrToken, $secret, $method);` method using correct credentials, all
 further requests are done as the given user.
 
+The credentials are only sent to `https://api.github.com` and `https://uploads.github.com`, or to the URL of your
+[GitHub Enterprise installation](enterprise.md). A request for any other scheme, host or port, such as the target of a
+redirect, is sent without them.
+
 ### Authenticating as an Integration
 
 To authenticate as an integration you need to supply a JSON Web Token with `Github\AuthMethod::JWT` to request
