@@ -136,7 +136,7 @@ class ResultPager implements ResultPagerInterface
      */
     public function postFetch(/* $skipDeprecation = false */): void
     {
-        if (func_num_args() === 0 || (func_num_args() > 0 && false === func_get_arg(0))) {
+        if (func_num_args() === 0 || false === func_get_arg(0)) {
             trigger_deprecation('KnpLabs/php-github-api', '3.2', 'The "%s" method is deprecated and will be removed.', __METHOD__);
         }
 
