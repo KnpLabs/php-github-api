@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.17.0
+
+### Added
+- feat: add reactions support ([ALameLlama](https://github.com/ALameLlama)) [#1161](https://github.com/KnpLabs/php-github-api/issues/1161)
+
+### Changed
+- Fix broken and generic @link/@see annotations across the REST API classes ([Maxcastel](https://github.com/Maxcastel), [acrobat](https://github.com/acrobat)) [#1165](https://github.com/KnpLabs/php-github-api/issues/1165)
+- Use the Search API in the issue search example ([jihtsan](https://github.com/jihtsan)) [#1166](https://github.com/KnpLabs/php-github-api/issues/1166)
+- Bump ramsey/composer-install from 3 to 4 ([dependabot](https://github.com/dependabot)[[bot](https://github.com/bot)]) [#1159](https://github.com/KnpLabs/php-github-api/issues/1159)
+
+## Security
+- Only send authentication to the configured GitHub API origins ([GrahamCampbell](https://github.com/GrahamCampbell)) [GHSA-jc37-9g3x-w3p6](https://github.com/KnpLabs/php-github-api/security/advisories/GHSA-jc37-9g3x-w3p6)
+  - Requests to other origins, such as redirect targets, pagination links and absolute URLs, no longer receive the `Authorization` header
+  - When using GitHub Enterprise, configure the exact URL (scheme, host and port) the server uses, as requests redirected to another origin are no longer authenticated
+- Encode all request path arguments and reject dot segments ([zachariah-mithani](https://github.com/zachariah-mithani), [acrobat](https://github.com/acrobat)) [GHSA-mv4f-4h5g-62q7](https://github.com/KnpLabs/php-github-api/security/advisories/GHSA-mv4f-4h5g-62q7)
+  - Pass names unencoded, as already percent-encoded names are now encoded twice
+  - Paths containing a `.` or `..` segment now throw an `InvalidArgumentException`; use `null` instead of `.` to get the repository root with `Contents::show()`
+
 ## 3.16.1
 
 ### Fixed
