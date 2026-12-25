@@ -40,9 +40,9 @@ class CustomProperties extends AbstractApi
             throw new RuntimeException('Unexpected response from GitHub API.');
         }
 
-        foreach ($allProperties as $property => $value) {
-            if ($property === $propertyName) {
-                return ['property_name' => $property, 'value' => $value];
+        foreach ($allProperties as $property) {
+            if ($property['property_name'] === $propertyName) {
+                return $property;
             }
         }
 
