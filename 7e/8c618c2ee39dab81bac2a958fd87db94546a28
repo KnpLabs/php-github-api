@@ -1,0 +1,26 @@
+---------------------------------------------------------------------------
+
+by ALameLlama at 2026-04-22T05:31:37Z
+
+For the Roave BC check, I think we need to bump this to 8.5
+https://github.com/KnpLabs/php-github-api/blob/master/.github/workflows/backwards-compatibility.yml#L18
+
+I can either do that in this PR or I can update up a new one if needed
+
+---------------------------------------------------------------------------
+
+by acrobat at 2026-10-23T07:49:44Z
+
+@ALameLlama Thanks for the PR, changes look good! Can you just rebase on master so that the merge conflicts are resolved? Thanks!
+
+---------------------------------------------------------------------------
+
+by ALameLlama at 2026-10-23T07:51:07Z
+
+@acrobat hey, give me a minute and I'll get that sorted :)
+
+---------------------------------------------------------------------------
+
+by acrobat at 2026-12-25T17:42:26Z
+
+Thank you @ALameLlama
